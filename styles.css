@@ -1,53 +1,182 @@
-body{
+/* ESTILOS BASE */
+body {
     margin: 0;
     min-height: 100vh;
     background: linear-gradient(to bottom, #56CED7, #1291B9, #035992);
     font-family: 'Poppins', sans-serif;
 }
 
-
-header{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 2rem;
-    font-weight: 600;
-    font-size: 22px;
-    color: white;
-    border-bottom: solid 1px white;
-
-}
-
-a{
+a {
     text-decoration: none;
-    color: inherit;
+    color: white; 
 }
 
-ul{
+ul {
     list-style: none;
     padding: 0;
     margin: 0;
 }
 
-.botao-header{
-        background-color: #244F88;
-        padding: 6px 18px;
-        color: white;
-        font-weight: 600;
-        font-family: 'Poppins', sans-serif;
-        font-size: 22px;
-        border: none;
-        border-radius: 16px;
-}       
-
-.menu-header{
+/* HEADER */
+header {
     display: flex;
-    justify-content: space-between;
+    justify-content: space-between; 
     align-items: center;
-    gap: 18px;
-    align-items: center;
+    padding: 2rem 6rem;
+    font-weight: 600;
+    font-size: 20px;
+    border: solid 1px white;
 }
 
-.logo-header{
+.logo {
+    width: 110px;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.btn-contato {
+    background-color: #244F88;
+    padding: 8px 20px;
+    border-radius: 16px;
+}
+
+
+/* SEÇÃO HERO */
+#hero {
+    display: flex;
+    align-items: center; 
+    padding: 2rem 6rem; /* Espaçamento interno */
+    color: white;
+    border-bottom: 1px solid white;
+}
+
+.hero-container {
+    flex: 1; /* Ocupar 50% da largura */
+    padding-right: 3rem; 
+}
+
+.hero-titulo {
+    font-size: 68px; 
+    margin: 0;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.hero-subtitulo {
+    font-size: 40px;
+    color: #244F88;
+    margin: 0;
+}
+
+.hero-texto {
+    margin-bottom: 2.5rem;
+    font-size: 18px;
+    max-width: 90%;
+}
+
+.hero-acoes {
+    display: flex;
+    align-items: center;
+    gap: 8rem;
+}
+
+.botao-primario {
+    background-color: #244F88;
+    padding: 8px 42px;
+    font-size: 24px;
+    font-weight: 600;
+    border-radius: 20px;
+}
+
+.icones-sociais {
+    display: flex;
+    gap: 1rem; 
+}
+
+.icones-sociais img {
     width: 48px;
+}
+
+/* IMAGEM SALLY */
+.hero-imagem-container {
+    flex: 1; /* Ocupa os outros 50% */
+    display: flex;
+    justify-content: center;
+}
+
+.hero-imagem {
+    width: 480px;
+    height: auto;
+}
+
+/* PROJETOS */
+
+.projetos-titulo {
+    padding: 4rem 6rem 2rem 6rem; 
+    margin: 0;
+    font-size: 32px;
+    color: white;
+    font-weight: 600;
+}
+
+.cards-container {
+    display: flex;
+    flex-direction: column; /* Empilha os cards verticalmente */
+    gap: 2rem; /* Espaço entre um card e outro */
+    padding: 0 6rem 6rem 6rem; /* Alinhamento lateral igual ao do título */
+}
+
+/* O Card Individual */
+.cards-projeto {
+    display: flex; 
+    background: linear-gradient(to bottom, #3DA9B7, #244F88); 
+    border-radius: 16px; 
+    overflow: hidden; /* DICA DE OURO: Faz a imagem respeitar os cantos arredondados do card! */
+    color: white;
+    height: 460px;
+}
+
+
+.img-projeto {
+    flex: 2; /* Ocupa 2 partes do espaço (aprox. 66%) */
+    width: 100%;
+    object-fit: cover; /* Cobre o espaço sem amassar a imagem */
+}
+
+
+.info-projeto {
+    flex: 1; /* Ocupa 1 parte do espaço (aprox. 33%) */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center; 
+    text-align: center;
+    padding: 2rem;
+}
+
+.info-projeto h2 {
+    font-size: 36px;
+    margin: 0 0 12px 0;
+}
+
+.info-projeto p {
+    font-size: 20px;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* FOOTER */
+footer{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 2rem;
+}
+
+.footer-img{
+    width: 140px;
 }
