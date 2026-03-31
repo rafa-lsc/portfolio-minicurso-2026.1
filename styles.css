@@ -1,16 +1,22 @@
-/* ESTILOS BASE */
+/* ESTILOS BASE: Resets e configurações gerais da página */
 body {
+    /* Remove as margens padrão do navegador */
     margin: 0;
+    /* Garante que o fundo ocupe pelo menos 100% da altura da janela visível (Viewport Height) */
     min-height: 100vh;
+    /* Gradiente linear de cima para baixo usando três cores */
     background: linear-gradient(to bottom, #56CED7, #1291B9, #035992);
+    /* Aplica a fonte importada do Google Fonts */
     font-family: 'Poppins', sans-serif;
 }
 
+/* Reseta o sublinhado padrão dos links e define a cor */
 a {
     text-decoration: none;
     color: white; 
 }
 
+/* Tira as bolinhas (marcadores) da lista e zera os espaçamentos padrão */
 ul {
     list-style: none;
     padding: 0;
@@ -19,17 +25,22 @@ ul {
 
 /* HEADER */
 header {
+    /* Transforma o header num contêiner Flex, habilitando alinhamentos avançados */
     display: flex;
+    /* Empurra a logo para a esquerda e o menu para a direita (espaço entre eles) */
     justify-content: space-between; 
+    /* Centraliza verticalmente os itens no eixo cruzado */
     align-items: center;
+    /* Espaçamento interno: 2rem em cima/baixo, 6rem nas laterais */
     padding: 2rem 6rem;
     font-weight: 600;
     font-size: 20px;
     border: solid 1px white;
 
-    /* Final: header acompanhando scroll */
+    /* position: sticky: Faz o header "grudar" no topo ao rolar a página */
     position: sticky; 
     top: 0; 
+    /* z-index: Garante que o header fique na frente dos outros elementos ao rolar */
     z-index: 100; 
     background-color: #56CED7;
 }
@@ -39,14 +50,17 @@ header {
 }
 
 .menu {
+    /* Coloca os itens da lista (LI) lado a lado */
     display: flex;
     align-items: center;
+    /* gap: Cria um espaçamento consistente entre os itens do flexbox sem precisar usar margin */
     gap: 24px;
 }
 
 .btn-contato {
     background-color: #244F88;
     padding: 8px 20px;
+    /* Arredonda as bordas do botão */
     border-radius: 16px;
 }
 
@@ -54,14 +68,16 @@ header {
 /* SEÇÃO HERO */
 #hero {
     display: flex;
+    /* Centraliza os itens (texto na esq, imagem na dir) verticalmente */
     align-items: center; 
-    padding: 2rem 6rem; /* Espaçamento interno */
+    padding: 2rem 6rem;
     color: white;
     border-bottom: 1px solid white;
 }
 
 .hero-container {
-    flex: 1; /* Ocupar 50% da largura */
+    /* flex: 1 faz este elemento crescer e ocupar o espaço disponível proporcionalmente. Como a imagem também tem flex: 1, dividem a tela 50/50. */
+    flex: 1; 
     padding-right: 3rem; 
 }
 
@@ -69,6 +85,7 @@ header {
     font-size: 68px; 
     margin: 0;
     font-weight: 600;
+    /* line-height: 1: Tira o espaçamento extra entre as linhas do próprio texto */
     line-height: 1;
 }
 
@@ -79,6 +96,7 @@ header {
 }
 
 .hero-texto {
+    /* Margem inferior para afastar o texto dos botões */
     margin-bottom: 2.5rem;
     font-size: 18px;
     max-width: 90%;
@@ -109,13 +127,16 @@ header {
 
 /* IMAGEM SALLY */
 .hero-imagem-container {
-    flex: 1; /* Ocupa os outros 50% */
+    /* Ocupa os outros 50% da largura, dividindo o espaço com o .hero-container */
+    flex: 1; 
     display: flex;
+    /* Centraliza a imagem horizontalmente dentro do seu próprio contêiner de 50% */
     justify-content: center;
 }
 
 .hero-imagem {
     width: 480px;
+    /* height: auto mantém a proporção da imagem sem achatá-la */
     height: auto;
 }
 
@@ -131,9 +152,10 @@ header {
 
 .cards-container {
     display: flex;
-    flex-direction: column; /* Empilha os cards verticalmente */
-    gap: 2rem; /* Espaço entre um card e outro */
-    padding: 0 6rem 6rem 6rem; /* Alinhamento lateral igual ao do título */
+    /* Muda o eixo do flexbox. Agora os itens são empilhados de cima para baixo (vertical) */
+    flex-direction: column; 
+    gap: 2rem; 
+    padding: 0 6rem 6rem 6rem; 
 }
 
 /* O Card Individual */
@@ -141,23 +163,27 @@ header {
     display: flex; 
     background: linear-gradient(to bottom, #3DA9B7, #244F88); 
     border-radius: 16px; 
-    overflow: hidden; /* DICA DE OURO: Faz a imagem respeitar os cantos arredondados do card! */
+    /* OVERFLOW HIDDEN: Impede que o conteúdo interno (como as quinas da imagem) vaze para fora da borda arredondada do card */
+    overflow: hidden; 
     color: white;
     height: 460px;
 }
 
-
+/* A estrutura do Card é dividida em proporções usando a propriedade 'flex' */
 .img-projeto {
-    flex: 2; /* Ocupa 2 partes do espaço (aprox. 66%) */
+    /* flex: 2 diz que este elemento vai ocupar 2 partes do espaço disponível (aproximadamente 66% da largura) */
+    flex: 2; 
     width: 100%;
-    object-fit: cover; /* Cobre o espaço sem amassar a imagem */
+    /* OBJECT-FIT COVER: Essencial! Faz a imagem preencher toda a sua área sem distorcer (esmagar) a proporção original */
+    object-fit: cover; 
 }
 
-
 .info-projeto {
-    flex: 1; /* Ocupa 1 parte do espaço (aprox. 33%) */
+    /* flex: 1 diz que este elemento ocupa 1 parte (aproximadamente 33% da largura, já que a imagem tem flex: 2) */
+    flex: 1; 
     display: flex;
     flex-direction: column;
+    /* Centraliza o texto verticalmente e horizontalmente */
     justify-content: center; 
     align-items: center; 
     text-align: center;
